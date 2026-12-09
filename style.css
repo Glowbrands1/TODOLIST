@@ -1,10 +1,10 @@
 :root {
-  --bg: #1d4f91;
+  --bg: #e8740c;
   --list-bg: #ebecf0;
   --card-bg: #fff;
   --text: #172b4d;
   --muted: #5e6c84;
-  --accent: #0c66e4;
+  --accent: #c2410c;
   --danger: #c9372c;
   --radius: 8px;
 }
@@ -58,7 +58,7 @@ body {
 .icon-btn:hover { background: rgba(0,0,0,.08); color: var(--danger); }
 
 .cards { overflow-y: auto; min-height: 8px; display: flex; flex-direction: column; gap: 8px; padding: 2px; }
-.cards.over { background: rgba(12,102,228,.12); border-radius: 6px; }
+.cards.over { background: rgba(194,65,12,.14); border-radius: 6px; }
 
 .card {
   background: var(--card-bg); border-radius: 6px; padding: 8px 10px;
