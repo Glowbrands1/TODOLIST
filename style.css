@@ -1,10 +1,11 @@
 :root {
-  --bg: #b42318;
+  --bg: #dbeafe;
+  --header: #0b2545;
   --list-bg: #ebecf0;
   --card-bg: #fff;
   --text: #172b4d;
   --muted: #5e6c84;
-  --accent: #7f1d1d;
+  --accent: #1e56a0;
   --danger: #c9372c;
   --radius: 8px;
 }
@@ -20,7 +21,7 @@ body {
 
 .topbar {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 8px 12px; background: rgba(0,0,0,.28); color: #fff;
+  padding: 8px 12px; background: var(--header); color: #fff;
 }
 .brand { font-weight: 700; font-size: 16px; margin-right: 8px; }
 .topbar select, .topbar input[type=search] {
@@ -43,6 +44,7 @@ body {
 }
 
 .list {
+  box-shadow: 0 1px 2px rgba(11,37,69,.12);
   flex: 0 0 272px; max-height: 100%;
   display: flex; flex-direction: column;
   background: var(--list-bg); border-radius: var(--radius); padding: 8px;
@@ -59,7 +61,7 @@ body {
 .icon-btn:hover { background: rgba(0,0,0,.08); color: var(--danger); }
 
 .cards { overflow-y: auto; min-height: 8px; display: flex; flex-direction: column; gap: 8px; padding: 2px; }
-.cards.over { background: rgba(127,29,29,.14); border-radius: 6px; }
+.cards.over { background: rgba(30,86,160,.14); border-radius: 6px; }
 
 .card {
   background: var(--card-bg); border-radius: 6px; padding: 8px 10px;
@@ -80,8 +82,8 @@ body {
   padding: 8px; border-radius: 6px; cursor: pointer; font: inherit; width: 100%;
 }
 .add-card:hover { background: rgba(0,0,0,.08); }
-.add-list { flex: 0 0 272px; background: rgba(255,255,255,.24); color: #fff; }
-.add-list:hover { background: rgba(255,255,255,.34); }
+.add-list { flex: 0 0 272px; background: rgba(11,37,69,.08); color: var(--header); font-weight: 600; }
+.add-list:hover { background: rgba(11,37,69,.14); }
 
 .inline-form { display: flex; gap: 6px; margin-top: 6px; }
 .inline-form input, .inline-form textarea {
