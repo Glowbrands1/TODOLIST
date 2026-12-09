@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Taskboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230c66e4'/><rect x='18' y='18' width='28' height='56' rx='6' fill='white'/><rect x='54' y='18' width='28' height='38' rx='6' fill='white'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="boards-toggle" class="btn ghost-light" aria-controls="sidebar" aria-expanded="false">
+      <span aria-hidden="true">☰</span> Boards
+    </button>
+    <h1 class="brand">Taskboard</h1>
+    <div class="spacer"></div>
+    <label class="search">
+      <span class="visually-hidden">Filter cards</span>
+      <input id="search" type="search" placeholder="Filter cards…" autocomplete="off">
+    </label>
+  </header>
+
+  <aside id="sidebar" class="sidebar" aria-label="Boards">
+    <div class="sidebar-head">
+      <h2>Your boards</h2>
+      <button class="icon-btn light" id="sidebar-close" title="Close">✕</button>
+    </div>
+    <nav id="board-list" class="board-list"></nav>
+    <button id="new-board-btn" class="btn ghost-light full">+ Create board</button>
+  </aside>
+  <div id="sidebar-overlay" class="overlay" hidden></div>
+
+  <div class="board-header">
+    <div id="board-title-wrap" class="board-title-wrap"></div>
+    <div class="spacer"></div>
+    <span id="filter-hint" class="filter-hint" hidden>Filtering — drag &amp; drop is paused</span>
+    <button id="board-menu-btn" class="btn ghost-light" title="Board menu">⋯ Menu</button>
+  </div>
+
+  <main id="canvas" class="canvas">
+    <div id="lists" class="lists"></div>
+  </main>
+
+  <div id="modal-root"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
