@@ -3,7 +3,11 @@
 A Trello-style kanban board: boards, lists and cards with drag-and-drop, labels, due dates, checklists and search.
 
 ## Run it
-Open `index.html` in a browser. No build step.
+Live: https://todolist-boards.vercel.app (Vercel project `todolist-boards`, Glo Brands team)
+
+Locally: open `index.html` in a browser. No build step.
+
+The Vercel project is not linked to this repo, so pushing does not redeploy. Redeploy after changes, or link the repo in Vercel (Project → Settings → Git).
 
 ## Data
 - **Signed out:** boards are saved in this browser only.
