@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">▦ Boards</div>
+    <select id="boardSelect" aria-label="Switch board"></select>
+    <button id="newBoardBtn" class="btn">+ New board</button>
+    <button id="renameBoardBtn" class="btn ghost">Rename</button>
+    <button id="deleteBoardBtn" class="btn ghost danger">Delete</button>
+    <input id="search" type="search" placeholder="Search cards…" aria-label="Search cards">
+    <button id="exportBtn" class="btn ghost">Export</button>
+    <label class="btn ghost" for="importFile">Import</label>
+    <input id="importFile" type="file" accept="application/json" hidden>
+  </header>
+
+  <main id="board" class="board" aria-live="polite"></main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button id="mClose" class="close" aria-label="Close">×</button>
+      <input id="mTitle" class="m-title">
+      <div class="m-meta" id="mList"></div>
+
+      <label class="m-label">Description</label>
+      <textarea id="mDesc" rows="4" placeholder="Add a more detailed description…"></textarea>
+
+      <div class="row">
+        <div>
+          <label class="m-label">Due date</label>
+          <input type="date" id="mDue">
+        </div>
+        <div class="grow">
+          <label class="m-label">Labels</label>
+          <div id="mLabels" class="labels-pick"></div>
+        </div>
+      </div>
+
+      <label class="m-label">Checklist <span id="mProgress" class="muted"></span></label>
+      <div id="mChecklist"></div>
+      <form id="mCheckForm" class="inline-form">
+        <input id="mCheckInput" placeholder="Add an item…">
+        <button class="btn">Add</button>
+      </form>
+
+      <div class="m-actions">
+        <button id="mDelete" class="btn danger">Delete card</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
