@@ -17,6 +17,10 @@
     <button id="exportBtn" class="btn ghost">Export</button>
     <label class="btn ghost" for="importFile">Import</label>
     <input id="importFile" type="file" accept="application/json" hidden>
+    <span id="syncStatus" class="sync" aria-live="polite"></span>
+    <span id="accountEmail" class="account"></span>
+    <button id="signInBtn" class="btn">Sign in</button>
+    <button id="signOutBtn" class="btn ghost" hidden>Sign out</button>
   </header>
 
   <main id="board" class="board" aria-live="polite"></main>
@@ -54,6 +58,27 @@
     </div>
   </div>
 
+  <div id="authModal" class="modal" hidden>
+    <div class="modal-card auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button id="authClose" class="close" aria-label="Close">×</button>
+      <h2 id="authTitle">Sign in to sync your boards</h2>
+      <p class="muted">Signed in, your boards save to the cloud and follow you to any device.</p>
+      <form id="authForm">
+        <label class="m-label" for="authEmail">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" required>
+        <label class="m-label" for="authPassword">Password</label>
+        <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required>
+        <p id="authMsg" class="auth-msg" role="status"></p>
+        <div class="auth-actions">
+          <button type="button" id="signUpBtn" class="btn ghost-dark">Create account</button>
+          <button class="btn">Sign in</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="app.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="cloud.js"></script>
 </body>
 </html>

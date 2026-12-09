@@ -21,7 +21,10 @@
   try { state = JSON.parse(localStorage.getItem(KEY)); } catch { state = null; }
   if (!state || !Array.isArray(state.boards) || !state.boards.length) state = seed();
 
-  const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+  const save = () => {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    if (typeof window.onBoardsSaved === 'function') window.onBoardsSaved(state);
+  };
   const board = () => state.boards.find(b => b.id === state.current) || state.boards[0];
   const findCard = id => {
     for (const l of board().lists) { const c = l.cards.find(c => c.id === id); if (c) return { card: c, list: l }; }
@@ -298,6 +301,21 @@
     } catch { alert('That file is not a valid boards export.'); }
     e.target.value = '';
   });
+
+  // Hooks for cloud sync (cloud.js). Loading replaces local data without re-triggering a cloud save.
+  window.boardApp = {
+    getState: () => state,
+    load(next) {
+      if (!next || !Array.isArray(next.boards) || !next.boards.length) return false;
+      state = next;
+      if (!state.boards.some(b => b.id === state.current)) state.current = state.boards[0].id;
+      localStorage.setItem(KEY, JSON.stringify(state));
+      if (!$('#modal').hidden) { $('#modal').hidden = true; openId = null; }
+      render();
+      return true;
+    },
+    reset() { this.load(seed()); },
+  };
 
   render();
 })();
