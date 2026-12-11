@@ -3,6 +3,8 @@
 
   const KEY = 'trello-lite-v1';
   const LABEL_COLORS = ['#61bd4f', '#f2d600', '#ff9f1a', '#eb5a46', '#c377e0', '#0079bf'];
+  // Cards in a list with one of these names are shown faded, as finished.
+  const DONE_LIST = /^(done|complete|completed)$/i;
   const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 
   // ---------- state ----------
@@ -65,7 +67,8 @@
   function renderList(list) {
     const cardsBox = el('div', { class: 'cards' });
     const q = query.trim().toLowerCase();
-    list.cards.forEach(c => cardsBox.append(renderCard(c, q)));
+    const isDone = DONE_LIST.test(list.title.trim());
+    list.cards.forEach(c => cardsBox.append(renderCard(c, q, isDone)));
 
     // card drop target
     cardsBox.addEventListener('dragover', e => {
@@ -118,7 +121,7 @@
     return node;
   }
 
-  function renderCard(card, q) {
+  function renderCard(card, q, isDone) {
     const kids = [];
     if (card.labels.length) kids.push(el('div', { class: 'card-labels' },
       card.labels.map(i => el('span', { class: 'chip', style: `background:${LABEL_COLORS[i]}` }))));
@@ -134,7 +137,7 @@
     if (badges.length) kids.push(el('div', { class: 'badges' }, badges));
 
     const match = !q || card.title.toLowerCase().includes(q) || card.desc.toLowerCase().includes(q);
-    const node = el('div', { class: 'card' + (match ? '' : ' dim'), draggable: 'true', 'data-id': card.id, tabindex: '0' }, kids);
+    const node = el('div', { class: 'card' + (isDone ? ' done-card' : '') + (match ? '' : ' dim'), draggable: 'true', 'data-id': card.id, tabindex: '0' }, kids);
     node.addEventListener('click', () => openModal(card.id));
     node.addEventListener('keydown', e => { if (e.key === 'Enter') openModal(card.id); });
     node.addEventListener('dragstart', e => {

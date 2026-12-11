@@ -70,6 +70,9 @@ body {
 .card:hover { background: #f4f5f7; }
 .card.dragging { opacity: .4; }
 .card.dim { opacity: .25; }
+.card.done-card { opacity: .5; background: #eef1f5; transition: opacity .15s; }
+.card.done-card:hover, .card.done-card:focus { opacity: 1; }
+.card.done-card.dim { opacity: .2; }
 .card-labels { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
 .chip { height: 8px; width: 40px; border-radius: 4px; }
 .badges { display: flex; gap: 10px; margin-top: 6px; font-size: 12px; color: var(--muted); }
