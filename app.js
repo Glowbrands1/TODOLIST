@@ -5,6 +5,33 @@
   const LABEL_COLORS = ['#61bd4f', '#f2d600', '#ff9f1a', '#eb5a46', '#c377e0', '#0079bf'];
   // Cards in a list with one of these names are shown faded, as finished.
   const DONE_LIST = /^(done|complete|completed)$/i;
+  const RED = 3; // index of red in LABEL_COLORS
+  const isDoneList = list => DONE_LIST.test(list.title.trim());
+
+  // Cards in a Done list carry only the red label. Their earlier labels are kept
+  // and put back if the card leaves Done. Returns true if the card changed.
+  function applyDoneRule(card, inDone) {
+    if (inDone) {
+      if (card.labels.length === 1 && card.labels[0] === RED) return false;
+      if (!card.labelsBeforeDone) card.labelsBeforeDone = card.labels;
+      card.labels = [RED];
+      return true;
+    }
+    if (card.labelsBeforeDone) {
+      card.labels = card.labelsBeforeDone;
+      delete card.labelsBeforeDone;
+      return true;
+    }
+    return false;
+  }
+  function applyDoneRuleAll(st) {
+    let changed = false;
+    for (const b of st.boards) for (const l of b.lists) {
+      const inDone = isDoneList(l);
+      for (const c of l.cards) if (applyDoneRule(c, inDone)) changed = true;
+    }
+    return changed;
+  }
   const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 
   // ---------- state ----------
@@ -22,6 +49,7 @@
   let state;
   try { state = JSON.parse(localStorage.getItem(KEY)); } catch { state = null; }
   if (!state || !Array.isArray(state.boards) || !state.boards.length) state = seed();
+  if (applyDoneRuleAll(state)) localStorage.setItem(KEY, JSON.stringify(state));
 
   const save = () => {
     localStorage.setItem(KEY, JSON.stringify(state));
@@ -67,7 +95,7 @@
   function renderList(list) {
     const cardsBox = el('div', { class: 'cards' });
     const q = query.trim().toLowerCase();
-    const isDone = DONE_LIST.test(list.title.trim());
+    const isDone = isDoneList(list);
     list.cards.forEach(c => cardsBox.append(renderCard(c, q, isDone)));
 
     // card drop target
@@ -84,7 +112,11 @@
     });
 
     const title = el('input', { class: 'list-title', value: list.title, 'aria-label': 'List title' });
-    title.addEventListener('change', () => { list.title = title.value.trim() || list.title; save(); render(); });
+    title.addEventListener('change', () => {
+      list.title = title.value.trim() || list.title;
+      list.cards.forEach(c => applyDoneRule(c, isDoneList(list)));
+      save(); render();
+    });
     title.addEventListener('keydown', e => { if (e.key === 'Enter') title.blur(); });
     title.addEventListener('mousedown', e => e.stopPropagation());
 
@@ -168,6 +200,7 @@
     from.cards.splice(oldIdx, 1);
     // index was computed with the dragged card excluded, so it is already correct
     to.cards.splice(Math.min(index, to.cards.length), 0, card);
+    applyDoneRule(card, isDoneList(to));
     save(); render();
   }
 
@@ -177,7 +210,10 @@
       const ta = el('textarea', { rows: '2', placeholder: 'Enter a title for this card…' });
       const submit = () => {
         const t = ta.value.trim();
-        if (t) { list.cards.push({ id: uid(), title: t, desc: '', due: '', labels: [], checklist: [] }); save(); render();
+        if (t) {
+          const card = { id: uid(), title: t, desc: '', due: '', labels: [], checklist: [] };
+          applyDoneRule(card, isDoneList(list));
+          list.cards.push(card); save(); render();
           // keep the composer open for rapid entry
           document.querySelector(`[data-id="${list.id}"] .add-card`)?.click();
         } else hide();
@@ -300,6 +336,7 @@
       if (!Array.isArray(data.boards) || !data.boards.length) throw new Error('no boards');
       if (!confirm('Replace all current boards with the imported file?')) return;
       state = data; if (!state.boards.some(b => b.id === state.current)) state.current = state.boards[0].id;
+      applyDoneRuleAll(state);
       save(); render();
     } catch { alert('That file is not a valid boards export.'); }
     e.target.value = '';
@@ -311,6 +348,7 @@
     load(next) {
       if (!next || !Array.isArray(next.boards) || !next.boards.length) return false;
       state = next;
+      applyDoneRuleAll(state);
       if (!state.boards.some(b => b.id === state.current)) state.current = state.boards[0].id;
       localStorage.setItem(KEY, JSON.stringify(state));
       if (!$('#modal').hidden) { $('#modal').hidden = true; openId = null; }
